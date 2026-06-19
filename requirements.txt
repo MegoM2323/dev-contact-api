@@ -1,0 +1,20 @@
+# Веб-фреймворк и ASGI-сервер
+fastapi==0.137.2
+uvicorn[standard]==0.49.0
+starlette==1.3.1
+
+# Валидация и конфигурация
+pydantic==2.13.4
+pydantic-settings==2.14.2
+email-validator==2.3.0
+python-dotenv==1.2.2
+
+# AI-провайдер (Anthropic). OpenAI подключается опционально через AI_PROVIDER=openai.
+anthropic==0.111.0
+
+# HTTP-клиент (используется тестами и AI-клиентом) и шаблоны писем
+httpx==0.28.1
+Jinja2==3.1.6
+
+# Тесты
+pytest==9.1.1

@@ -1,0 +1,23 @@
+# Окружение
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Данные приложения (логи, статистика, rate-limit, БД)
+data/*.log
+data/*.json
+data/*.jsonl
+data/*.db
+data/*.tmp
+
+# IDE / ОС
+.idea/
+.vscode/
+.DS_Store
