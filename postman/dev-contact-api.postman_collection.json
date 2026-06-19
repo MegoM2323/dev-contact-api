@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Dev Contact API",
+    "description": "Коллекция запросов к backend-сервису формы обратной связи (dev-contact-api).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Проверка работоспособности сервиса и активной конфигурации."
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/metrics",
+          "host": ["{{base_url}}"],
+          "path": ["api", "metrics"]
+        },
+        "description": "Агрегированная статистика обращений."
+      }
+    },
+    {
+      "name": "Contact - valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Иван Петров\",\n  \"phone\": \"+7 (999) 123-45-67\",\n  \"email\": \"ivan@example.com\",\n  \"comment\": \"Здравствуйте! Хочу обсудить возможное сотрудничество по проекту.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/contact",
+          "host": ["{{base_url}}"],
+          "path": ["api", "contact"]
+        },
+        "description": "Корректная заявка. Ожидается 201 с результатом AI-анализа и статусом писем."
+      }
+    },
+    {
+      "name": "Contact - negative comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Мария\",\n  \"phone\": \"+79990001122\",\n  \"email\": \"maria@example.com\",\n  \"comment\": \"Всё работает ужасно, постоянные баги и ошибки, я очень разочарована\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/contact",
+          "host": ["{{base_url}}"],
+          "path": ["api", "contact"]
+        },
+        "description": "Негативное обращение — демонстрация анализа тональности (sentiment=negative, category=bug_report)."
+      }
+    },
+    {
+      "name": "Contact - invalid (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"А\",\n  \"phone\": \"123\",\n  \"email\": \"не-email\",\n  \"comment\": \"ок\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/contact",
+          "host": ["{{base_url}}"],
+          "path": ["api", "contact"]
+        },
+        "description": "Некорректные данные. Ожидается 422 с описанием ошибок валидации."
+      }
+    }
+  ]
+}
