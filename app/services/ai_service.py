@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import json
-import re
 
 from app.core.config import Settings
 from app.core.logging import get_logger
@@ -100,7 +99,6 @@ class AIService:
             model=self._settings.ai_model,
             max_tokens=self._settings.ai_max_tokens,
             system=prompts.SYSTEM_PROMPT,
-            output_config={"format": {"type": "json_schema", "schema": prompts.RESPONSE_SCHEMA}},
             messages=[{"role": "user", "content": prompts.build_user_prompt(comment)}],
         )
         text = "".join(block.text for block in message.content if block.type == "text")
@@ -133,7 +131,6 @@ class AIService:
     def _analyze_local(self, comment: str) -> AIAnalysis:
         """Локальный лексический анализ на правилах — fallback без внешних вызовов."""
         lowered = comment.lower()
-        words = set(re.findall(r"[\w']+", lowered)) | {lowered}
 
         pos = sum(1 for w in _POSITIVE_WORDS if w in lowered)
         neg = sum(1 for w in _NEGATIVE_WORDS if w in lowered)
